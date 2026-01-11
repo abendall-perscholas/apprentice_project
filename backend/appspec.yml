@@ -1,0 +1,109 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# AWS CODEDEPLOY - APPLICATION SPECIFICATION
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# INSTRUCTOR NOTES - See Lesson 311.3: AWS CodePipeline
+#
+# This file tells AWS CodeDeploy how to deploy the Spring Boot application
+# to an EC2 instance.
+#
+# CAPSTONE REQUIREMENT:
+# "Configure AWS CodePipeline with stages: Deploy Backend - Deploy to EC2"
+#
+# Deployment Lifecycle:
+# 1. ApplicationStop     - Stop current application
+# 2. BeforeInstall       - Pre-installation tasks
+# 3. Install             - Copy files to destination
+# 4. AfterInstall        - Post-installation tasks
+# 5. ApplicationStart    - Start new application
+# 6. ValidateService     - Health check
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: 0.0
+os: linux
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FILES - What to deploy and where
+# ─────────────────────────────────────────────────────────────────────────────
+files:
+  # Deploy JAR file to application directory
+  - source: application.jar
+    destination: /opt/employee-engagement
+    
+  # Deploy scripts
+  - source: scripts/
+    destination: /opt/employee-engagement/scripts
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PERMISSIONS - Set correct file permissions after deployment
+# ─────────────────────────────────────────────────────────────────────────────
+permissions:
+  - object: /opt/employee-engagement
+    owner: ec2-user
+    group: ec2-user
+    mode: 755
+    type:
+      - directory
+      
+  - object: /opt/employee-engagement/application.jar
+    owner: ec2-user
+    group: ec2-user
+    mode: 644
+    
+  - object: /opt/employee-engagement/scripts
+    owner: ec2-user
+    group: ec2-user
+    mode: 755
+    type:
+      - directory
+      
+  - object: /opt/employee-engagement/scripts/
+    owner: ec2-user
+    group: ec2-user
+    mode: 755
+    pattern: "*.sh"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HOOKS - Lifecycle event scripts
+# ─────────────────────────────────────────────────────────────────────────────
+hooks:
+  # ───────────────────────────────────────────────────────────────────────────
+  # ApplicationStop - Gracefully stop the current application
+  # ───────────────────────────────────────────────────────────────────────────
+  ApplicationStop:
+    - location: scripts/stop_server.sh
+      timeout: 60
+      runas: ec2-user
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # BeforeInstall - Prepare the environment
+  # ───────────────────────────────────────────────────────────────────────────
+  BeforeInstall:
+    - location: scripts/before_install.sh
+      timeout: 60
+      runas: root
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # AfterInstall - Configure the application
+  # ───────────────────────────────────────────────────────────────────────────
+  AfterInstall:
+    - location: scripts/after_install.sh
+      timeout: 60
+      runas: ec2-user
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # ApplicationStart - Start the new application
+  # ───────────────────────────────────────────────────────────────────────────
+  ApplicationStart:
+    - location: scripts/start_server.sh
+      timeout: 120
+      runas: ec2-user
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # ValidateService - Health check (CAPSTONE: Monitoring requirement)
+  # ───────────────────────────────────────────────────────────────────────────
+  ValidateService:
+    - location: scripts/validate_service.sh
+      timeout: 120
+      runas: ec2-user

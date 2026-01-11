@@ -1,0 +1,311 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * GLOBAL STYLES - CSS Custom Properties and Base Styles
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * INSTRUCTOR NOTES - See Module 307.3: CSS Properties, 307.5: Media Query
+ * 
+ * This file establishes:
+ * 1. CSS Custom Properties (variables) for theming
+ * 2. CSS Reset for consistent cross-browser styling
+ * 3. Base typography and layout rules
+ * 4. Utility classes for common patterns
+ * 
+ * Mobile-First Approach:
+ * - Default styles are for mobile
+ * - Media queries add styles for larger screens
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* CSS CUSTOM PROPERTIES (Design Tokens) */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Brand Colors */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --color-primary: #4f46e5;         /* Indigo - main brand color */
+  --color-primary-hover: #4338ca;   /* Darker for hover states */
+  --color-primary-light: #e0e7ff;   /* Light for backgrounds */
+  
+  --color-secondary: #10b981;       /* Emerald - success/positive actions */
+  --color-secondary-hover: #059669;
+  --color-secondary-light: #d1fae5;
+  
+  --color-accent: #f59e0b;          /* Amber - highlights, points */
+  --color-accent-hover: #d97706;
+  --color-accent-light: #fef3c7;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Semantic Colors */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --color-success: #22c55e;
+  --color-success-bg: #f0fdf4;
+  --color-warning: #eab308;
+  --color-warning-bg: #fefce8;
+  --color-error: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-info: #3b82f6;
+  --color-info-bg: #eff6ff;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Neutral Colors (Gray Scale) */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Typography */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 
+                 Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Spacing (8px base unit) */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-10: 2.5rem;   /* 40px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-20: 5rem;     /* 80px */
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Layout */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --max-width-sm: 640px;
+  --max-width-md: 768px;
+  --max-width-lg: 1024px;
+  --max-width-xl: 1280px;
+  --max-width-2xl: 1536px;
+  
+  --header-height: 64px;
+  --sidebar-width: 280px;
+  --footer-height: 60px;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Borders & Shadows */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --border-radius-sm: 0.25rem;  /* 4px */
+  --border-radius-md: 0.375rem; /* 6px */
+  --border-radius-lg: 0.5rem;   /* 8px */
+  --border-radius-xl: 0.75rem;  /* 12px */
+  --border-radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Transitions */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+  
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  /* Z-Index Scale */
+  /* ─────────────────────────────────────────────────────────────────────────── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* CSS RESET */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-gray-900);
+  background-color: var(--color-gray-50);
+  min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* BASE TYPOGRAPHY */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-base); }
+
+p {
+  margin-bottom: var(--spacing-4);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* ROOT LAYOUT */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* UTILITY CLASSES */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width-xl);
+  margin-inline: auto;
+  padding-inline: var(--spacing-4);
+}
+
+/* Visually hidden (for screen readers) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Text alignment */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Flexbox utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--spacing-2); }
+.gap-4 { gap: var(--spacing-4); }
+
+/* Grid utilities */
+.grid { display: grid; }
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════ */
+/* SCROLLBAR STYLING */
+/* ══════════════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: var(--border-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-400);
+}

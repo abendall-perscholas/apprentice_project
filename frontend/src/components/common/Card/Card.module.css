@@ -1,0 +1,40 @@
+/**
+ * Card component styles
+ */
+
+.card {
+  background-color: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-gray-200);
+  overflow: hidden;
+}
+
+.hoverable {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.noPadding .body {
+  padding: 0;
+}
+
+.header {
+  padding: var(--spacing-4);
+  border-bottom: 1px solid var(--color-gray-200);
+  font-weight: var(--font-weight-semibold);
+}
+
+.body {
+  padding: var(--spacing-4);
+}
+
+.footer {
+  padding: var(--spacing-4);
+  border-top: 1px solid var(--color-gray-200);
+  background-color: var(--color-gray-50);
+}

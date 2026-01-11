@@ -1,0 +1,97 @@
+/**
+ * ErrorBoundary styles
+ */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: var(--color-bg-secondary, #f9fafb);
+}
+
+.content {
+  max-width: 32rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--color-bg-primary, #ffffff);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #1f2937);
+}
+
+.message {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.details {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.errorText {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  background-color: var(--color-bg-secondary, #f3f4f6);
+  border-radius: 0.25rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.primaryButton,
+.secondaryButton {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primaryButton {
+  background-color: var(--color-primary, #3b82f6);
+  color: white;
+  border: none;
+}
+
+.primaryButton:hover {
+  background-color: var(--color-primary-dark, #2563eb);
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--color-text-secondary, #6b7280);
+  border: 1px solid var(--color-border, #d1d5db);
+}
+
+.secondaryButton:hover {
+  background-color: var(--color-bg-secondary, #f3f4f6);
+}

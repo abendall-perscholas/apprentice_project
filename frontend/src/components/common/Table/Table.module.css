@@ -1,0 +1,173 @@
+/**
+ * Table component styles
+ *
+ * INSTRUCTOR NOTES - See Lesson 307.4: CSS Layout & Lesson 307.5: Responsive Design
+ *
+ * Key patterns demonstrated:
+ * - Responsive table with horizontal scroll
+ * - Zebra striping for readability
+ * - Hover states for interactivity
+ * - Sort indicators
+ * - Loading skeletons
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTAINER - Responsive wrapper
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TABLE
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.caption {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-primary, #1f2937);
+  background-color: var(--color-bg-secondary, #f9fafb);
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HEADER
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.thead {
+  background-color: var(--color-bg-secondary, #f9fafb);
+}
+
+.th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-secondary, #6b7280);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+/* Sortable header (Lesson 307.7 - Accessibility: keyboard focus) */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  color: var(--color-text-primary, #1f2937);
+  background-color: var(--color-bg-hover, #f3f4f6);
+}
+
+.sortable:focus {
+  outline: 2px solid var(--color-primary, #3b82f6);
+  outline-offset: -2px;
+}
+
+.sortIndicator {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BODY
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.tbody {
+  background-color: var(--color-bg-primary, #ffffff);
+}
+
+.tr {
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td {
+  padding: 0.75rem 1rem;
+  color: var(--color-text-primary, #1f2937);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   VARIANTS
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Striped rows */
+.striped .tbody .tr:nth-child(even) {
+  background-color: var(--color-bg-secondary, #f9fafb);
+}
+
+/* Hoverable rows */
+.hoverable .tbody .tr:hover {
+  background-color: var(--color-bg-hover, #f3f4f6);
+}
+
+/* Clickable rows */
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:focus {
+  outline: 2px solid var(--color-primary, #3b82f6);
+  outline-offset: -2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   EMPTY STATE
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.emptyCell {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOADING SKELETON
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.skeleton {
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-secondary, #f3f4f6) 25%,
+    var(--color-bg-hover, #e5e7eb) 50%,
+    var(--color-bg-secondary, #f3f4f6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.25rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   RESPONSIVE (Lesson 307.5)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .th,
+  .td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+}

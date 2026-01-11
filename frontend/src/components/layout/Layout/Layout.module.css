@@ -1,0 +1,78 @@
+/**
+ * Layout component styles
+ * 
+ * INSTRUCTOR NOTES - See Lesson 307.7: Accessibility (WCAG 2.1 AA)
+ * 
+ * Key accessibility patterns:
+ * - Skip link: Visually hidden but accessible to screen readers
+ * - Focus states: Skip link becomes visible on focus
+ * - Semantic structure: Flexbox layout with proper DOM order
+ */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * Skip Link - Accessibility (Lesson 307.7)
+ * 
+ * This link is visually hidden but accessible to:
+ * - Keyboard users (appears on Tab focus)
+ * - Screen readers (always in the DOM)
+ * 
+ * WCAG Success Criterion 2.4.1: Bypass Blocks
+ */
+.skipLink {
+  /* Visually hidden by default */
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  
+  /* Visual styling when focused */
+  background: var(--color-primary, #007bff);
+  color: white;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  z-index: 9999;
+  border-radius: 0 0 4px 0;
+}
+
+.skipLink:focus {
+  /* Reveal on keyboard focus */
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  outline: 2px solid var(--color-primary-dark, #0056b3);
+  outline-offset: 2px;
+}
+
+/**
+ * Screen reader only utility class
+ * Use for content that should be read by screen readers but hidden visually
+ */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

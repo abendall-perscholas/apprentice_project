@@ -1,0 +1,151 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# AWS CODEBUILD - BUILD SPECIFICATION
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# INSTRUCTOR NOTES - See Lesson 311.3: AWS CodePipeline
+#
+# This file tells AWS CodeBuild how to build the Spring Boot application.
+# 
+# CAPSTONE REQUIREMENT:
+# "Configure AWS CodePipeline with stages: Build - Compile Java code with Maven,
+#  Test - Run unit tests, Package - Create JAR artifact"
+#
+# Build Phases:
+# 1. install    - Set up build environment (Java, Maven)
+# 2. pre_build  - Prepare for build (login, dependencies)
+# 3. build      - Compile and package the application
+# 4. post_build - Run tests, quality checks, prepare artifacts
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: 0.2
+
+# Environment variables can be overridden in CodeBuild project settings
+env:
+  variables:
+    JAVA_HOME: "/usr/lib/jvm/java-17-amazon-corretto"
+    MAVEN_OPTS: "-Xmx512m"
+  
+  # Secrets from SSM Parameter Store (CAPSTONE REQUIREMENT)
+  # Students should store database credentials here, NOT in code
+  parameter-store:
+    DB_PASSWORD: "/employee-engagement/prod/db-password"
+    JWT_SECRET: "/employee-engagement/prod/jwt-secret"
+
+phases:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # INSTALL PHASE - Set up the build environment
+  # ─────────────────────────────────────────────────────────────────────────────
+  install:
+    runtime-versions:
+      java: corretto17
+    commands:
+      - echo "Installing dependencies..."
+      - java -version
+      - mvn -version
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # PRE-BUILD PHASE - Prepare for the build
+  # ─────────────────────────────────────────────────────────────────────────────
+  pre_build:
+    commands:
+      - echo "Pre-build phase started on $(date)"
+      - echo "Validating Maven project..."
+      - mvn validate
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # BUILD PHASE - Compile, test, and package
+  # ─────────────────────────────────────────────────────────────────────────────
+  build:
+    commands:
+      - echo "Build phase started on $(date)"
+      
+      # Compile the application
+      - echo "Compiling application..."
+      - mvn clean compile -DskipTests
+      
+      # Run unit tests with coverage (CAPSTONE: 70% coverage requirement)
+      - echo "Running unit tests with coverage..."
+      - mvn test jacoco:report
+      
+      # Run SonarQube analysis (CAPSTONE REQUIREMENT)
+      # Note: Requires SONAR_TOKEN environment variable
+      - echo "Running SonarQube analysis..."
+      - |
+        if [ -n "$SONAR_HOST_URL" ]; then
+          mvn sonar:sonar \
+            -Dsonar.projectKey=employee-engagement \
+            -Dsonar.host.url=$SONAR_HOST_URL \
+            -Dsonar.token=$SONAR_TOKEN
+        else
+          echo "SonarQube not configured, skipping..."
+        fi
+      
+      # Package the application
+      - echo "Packaging application..."
+      - mvn package -DskipTests
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # POST-BUILD PHASE - Prepare artifacts for deployment
+  # ─────────────────────────────────────────────────────────────────────────────
+  post_build:
+    commands:
+      - echo "Post-build phase started on $(date)"
+      - echo "Build completed successfully!"
+      
+      # Prepare artifact for CodeDeploy
+      - echo "Preparing deployment artifact..."
+      - mkdir -p deploy
+      - cp target/*.jar deploy/application.jar
+      - cp appspec.yml deploy/
+      - cp -r scripts deploy/ 2>/dev/null || mkdir -p deploy/scripts
+      
+      # Create deployment scripts if they don't exist
+      - |
+        if [ ! -f deploy/scripts/start_server.sh ]; then
+          cat > deploy/scripts/start_server.sh << 'EOF'
+        #!/bin/bash
+        cd /opt/employee-engagement
+        nohup java -jar application.jar --spring.profiles.active=prod > /var/log/employee-engagement/app.log 2>&1 &
+        EOF
+        fi
+      - |
+        if [ ! -f deploy/scripts/stop_server.sh ]; then
+          cat > deploy/scripts/stop_server.sh << 'EOF'
+        #!/bin/bash
+        pkill -f 'java.*application.jar' || true
+        EOF
+        fi
+      - chmod +x deploy/scripts/*.sh
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ARTIFACTS - Files to pass to next stage (CodeDeploy)
+# ─────────────────────────────────────────────────────────────────────────────
+artifacts:
+  files:
+    - '**/*'
+  base-directory: deploy
+  discard-paths: no
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REPORTS - Test and coverage reports for CodeBuild console
+# ─────────────────────────────────────────────────────────────────────────────
+reports:
+  # JUnit test reports
+  junit-reports:
+    files:
+      - 'target/surefire-reports/*.xml'
+    file-format: JUNITXML
+  
+  # JaCoCo coverage reports (CAPSTONE: 70% coverage)
+  coverage-reports:
+    files:
+      - 'target/site/jacoco/jacoco.xml'
+    file-format: JACOCOXML
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CACHE - Speed up subsequent builds
+# ─────────────────────────────────────────────────────────────────────────────
+cache:
+  paths:
+    - '/root/.m2/**/*'

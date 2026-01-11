@@ -1,0 +1,177 @@
+/**
+ * Input component styles
+ *
+ * INSTRUCTOR NOTES - See Lesson 307.4: CSS Layout & Lesson 307.7: Accessibility
+ *
+ * Key patterns demonstrated:
+ * - CSS custom properties for theming
+ * - Focus states for accessibility
+ * - Error states with visual feedback
+ * - Responsive sizing
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTAINER
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LABEL
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #1f2937);
+}
+
+.required {
+  color: var(--color-error, #dc2626);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   INPUT WRAPPER (for icons)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.startIcon,
+.endIcon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary, #6b7280);
+  pointer-events: none;
+}
+
+.startIcon {
+  left: 0.75rem;
+}
+
+.endIcon {
+  right: 0.75rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   INPUT ELEMENT
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg-primary, #ffffff);
+  color: var(--color-text-primary, #1f2937);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-placeholder, #9ca3af);
+}
+
+/* Focus state (Lesson 307.7 - Accessibility) */
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary, #3b82f6);
+  box-shadow: 0 0 0 3px var(--color-primary-alpha, rgba(59, 130, 246, 0.2));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   VARIANTS
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.default {
+  background-color: var(--color-bg-primary, #ffffff);
+}
+
+.filled {
+  background-color: var(--color-bg-secondary, #f3f4f6);
+  border-color: transparent;
+}
+
+.filled:focus {
+  background-color: var(--color-bg-primary, #ffffff);
+}
+
+.outline {
+  background-color: transparent;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SIZES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.sm {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+.md {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+}
+
+.lg {
+  padding: 0.75rem 1rem;
+  font-size: 1.125rem;
+}
+
+/* Adjust padding when icons are present */
+.hasStartIcon.sm { padding-left: 2rem; }
+.hasStartIcon.md { padding-left: 2.5rem; }
+.hasStartIcon.lg { padding-left: 3rem; }
+
+.hasEndIcon.sm { padding-right: 2rem; }
+.hasEndIcon.md { padding-right: 2.5rem; }
+.hasEndIcon.lg { padding-right: 3rem; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   STATES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Error state */
+.error {
+  border-color: var(--color-error, #dc2626);
+}
+
+.error:focus {
+  border-color: var(--color-error, #dc2626);
+  box-shadow: 0 0 0 3px var(--color-error-alpha, rgba(220, 38, 38, 0.2));
+}
+
+/* Disabled state */
+.disabled {
+  background-color: var(--color-bg-disabled, #f3f4f6);
+  color: var(--color-text-disabled, #9ca3af);
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HELPER & ERROR TEXT
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.helperText {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.errorText {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-error, #dc2626);
+}

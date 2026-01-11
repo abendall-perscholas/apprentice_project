@@ -1,0 +1,65 @@
+/**
+ * Loading component styles
+ */
+
+/* Spinner */
+.spinner {
+  display: inline-flex;
+  color: var(--color-primary);
+}
+
+.spinner svg {
+  animation: spin 1s linear infinite;
+}
+
+.spinner-sm svg { width: 16px; height: 16px; }
+.spinner-md svg { width: 24px; height: 24px; }
+.spinner-lg svg { width: 40px; height: 40px; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 25%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  z-index: var(--z-modal);
+}
+
+.overlayText {
+  color: var(--color-gray-600);
+  font-size: var(--font-size-lg);
+}
+
+/* Page Loading */
+.pageLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
